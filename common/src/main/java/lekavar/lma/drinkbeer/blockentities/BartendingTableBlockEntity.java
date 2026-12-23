@@ -158,6 +158,7 @@ public class BartendingTableBlockEntity extends BlockEntity {
     @Override
     public void loadAdditional(@Nonnull CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag,registries);
+        this.inv.clearContent();
         ContainerHelper.loadAllItems(tag, this.inv.getItems(), registries);
     }
 
