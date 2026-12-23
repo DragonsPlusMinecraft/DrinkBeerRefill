@@ -168,6 +168,7 @@ public class BartendingTableBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        this.inv.clearContent();
         ContainerHelper.loadAllItems(input, this.inv.getItems());
     }
 
