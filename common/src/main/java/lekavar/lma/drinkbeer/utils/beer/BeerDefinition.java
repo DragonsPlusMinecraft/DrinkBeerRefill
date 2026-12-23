@@ -1,5 +1,6 @@
 package lekavar.lma.drinkbeer.utils.beer;
 
+import lekavar.lma.drinkbeer.registries.SoundEventRegistry;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.component.Consumable;
@@ -33,8 +34,12 @@ public record BeerDefinition(
                 .build();
     }
 
+    public static Consumable.Builder defaultBeer() {
+        return Consumables.defaultDrink().sound(SoundEventRegistry.DRINKING_BEER.holder());
+    }
+
     public Consumable consumable() {
-        Consumable.Builder builder = Consumables.defaultDrink();
+        Consumable.Builder builder = defaultBeer();
         if (effectFactory != null) {
             builder.onConsume(new ApplyStatusEffectsConsumeEffect(effectFactory.get(), 1.0F));
         }

@@ -123,7 +123,7 @@ public class BartendingTableBlock extends BaseEntityBlock {
             }
 
             if (result == BartendingTableBlockEntity.TableActionResult.SUCCESS) {
-                world.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1f, 1f);
+                BeerMugBlock.playMugSound(world, pos, SoundSource.BLOCKS, 1f, 1f);
                 if (!player.getAbilities().instabuild) {
                     itemStack.shrink(1);
                 }

@@ -3,7 +3,6 @@ package lekavar.lma.drinkbeer.blocks;
 import lekavar.lma.drinkbeer.utils.ItemStackHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -17,6 +16,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -78,16 +78,8 @@ public class BeerMugBlock extends Block {
             ItemStack takeBackBeer = state.getBlock().asItem().getDefaultInstance();
             ItemStackHelper.giveToPlayer(player, takeBackBeer);
             int amount = state.getValue(AMOUNT);
-            switch (amount) {
-                case 3:
-                case 2:
-                    world.setBlockAndUpdate(pos, state.getBlock().defaultBlockState().setValue(AMOUNT, amount - 1).setValue(FACING, state.getValue(FACING)));
-                    world.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.AMBIENT, 0.5f, 0.5f);
-                    break;
-                default:
-                    world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-                    world.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.AMBIENT, 0.5f, 0.5f);
-            }
+            world.setBlockAndUpdate(pos, amount > 1 ? state.setValue(AMOUNT, amount - 1) : Blocks.AIR.defaultBlockState());
+            playMugSound(world, pos, SoundSource.AMBIENT, 0.5f, 0.5f);
         }
         return world.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
     }
@@ -99,26 +91,10 @@ public class BeerMugBlock extends Block {
         if (itemStack.getItem() == state.getBlock().asItem()) {
             if (!world.isClientSide()) {
                 int amount = state.getValue(AMOUNT);
-                int mugInHandCount = player.getItemInHand(hand).getCount();
-                boolean isCreative = player.isCreative();
-                switch (amount) {
-                    case 1: {
-                        world.setBlockAndUpdate(pos, state.getBlock().defaultBlockState().setValue(AMOUNT, 2).setValue(FACING, state.getValue(FACING)));
-                        if (!isCreative) {
-                            player.getItemInHand(hand).setCount(mugInHandCount - 1);
-                        }
-                        world.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1f, 1f);
-                        break;
-                    }
-                    case 2: {
-                        world.setBlockAndUpdate(pos, state.getBlock().defaultBlockState().setValue(AMOUNT, 3).setValue(FACING, state.getValue(FACING)));
-                        if (!isCreative) {
-                            player.getItemInHand(hand).setCount(mugInHandCount - 1);
-                        }
-                        world.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1f, 1f);
-                        break;
-                    }
-                    default: {}
+                if (amount < 3) {
+                    world.setBlockAndUpdate(pos, state.setValue(AMOUNT, amount + 1));
+                    itemStack.consume(1, player);
+                    playMugSound(world, pos, SoundSource.BLOCKS, 1f, 1f);
                 }
             }
             return world.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
@@ -126,6 +102,11 @@ public class BeerMugBlock extends Block {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
+    static void playMugSound(Level world, BlockPos pos, SoundSource source, float volume, float pitch) {
+        world.registryAccess().get(BlockSoundSets.WOOD)
+                .flatMap(wood -> wood.value().placeSound())
+                .ifPresent(sound -> world.playSound(null, pos, sound, source, volume, pitch));
+    }
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {

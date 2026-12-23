@@ -2,6 +2,7 @@ package lekavar.lma.drinkbeer.registries;
 
 import lekavar.lma.drinkbeer.DrinkBeer;
 import lekavar.lma.drinkbeer.platform.Registration;
+import lekavar.lma.drinkbeer.platform.RegistryHandle;
 import lekavar.lma.drinkbeer.platform.RegistryProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -12,7 +13,7 @@ import java.util.function.Supplier;
 @SuppressWarnings("unchecked")
 public class SoundEventRegistry {
     private static final RegistryProvider<SoundEvent> SOUNDS = Registration.provider(BuiltInRegistries.SOUND_EVENT);
-    public static final Supplier<SoundEvent> DRINKING_BEER = register("drinking_beer");
+    public static final RegistryHandle<SoundEvent> DRINKING_BEER = register("drinking_beer");
     public static final Supplier<SoundEvent> POURING = register("pouring");
     public static final Supplier<SoundEvent> POURING_CHRISTMAS = register("pouring_christmas");
     public static final Supplier<SoundEvent> IRON_CALL_BELL_TINKLING = register("iron_call_bell_tinkle");
@@ -31,7 +32,7 @@ public class SoundEventRegistry {
     public static final Supplier<SoundEvent> BELL = register("bell_sound");
 
 
-    private static Supplier<SoundEvent> register(String name) {
+    private static RegistryHandle<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(DrinkBeer.MOD_ID, name)));
     }
 

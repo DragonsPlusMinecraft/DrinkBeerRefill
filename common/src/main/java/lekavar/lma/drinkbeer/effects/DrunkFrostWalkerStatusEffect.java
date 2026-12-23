@@ -28,7 +28,7 @@ public class DrunkFrostWalkerStatusEffect extends MobEffect {
                     BlockPredicate.allOf(
                             BlockPredicate.matchesTag(new Vec3i(0, 1, 0), BlockTags.AIR),
                             BlockPredicate.matchesBlocks(Blocks.WATER),
-                            BlockPredicate.matchesFluids(Fluids.WATER),
+                            BlockPredicate.matchesSourceFluids(Fluids.WATER),
                             BlockPredicate.unobstructed()
                     )
             ),

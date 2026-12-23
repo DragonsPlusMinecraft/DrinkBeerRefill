@@ -1,7 +1,6 @@
 package lekavar.lma.drinkbeer.effects;
 
 import lekavar.lma.drinkbeer.registries.MobEffectRegistry;
-import net.minecraft.util.Mth;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -34,12 +33,9 @@ public class DrunkStatusEffect extends MobEffect {
         MobEffectInstance statusEffectInstance = user.getEffect(MobEffectRegistry.DRUNK);
         int currentDrunkAmplifier = statusEffectInstance == null
                 ? MIN_DRUNK_AMPLIFIER - 1
-                : Mth.clamp(statusEffectInstance.getAmplifier(), MIN_DRUNK_AMPLIFIER, MAX_DRUNK_AMPLIFIER);
+                : Math.clamp(statusEffectInstance.getAmplifier(), MIN_DRUNK_AMPLIFIER, MAX_DRUNK_AMPLIFIER);
         long requestedAmplifier = (long) currentDrunkAmplifier + value;
-        int newDrunkAmplifier = (int) Math.max(
-                MIN_DRUNK_AMPLIFIER - 1L,
-                Math.min(MAX_DRUNK_AMPLIFIER, requestedAmplifier)
-        );
+        int newDrunkAmplifier = Math.clamp(requestedAmplifier, MIN_DRUNK_AMPLIFIER - 1, MAX_DRUNK_AMPLIFIER);
 
         if (currentDrunkAmplifier < MIN_DRUNK_AMPLIFIER && newDrunkAmplifier < MIN_DRUNK_AMPLIFIER) {
             return;
@@ -67,7 +63,7 @@ public class DrunkStatusEffect extends MobEffect {
         if (currentEffect == null) {
             return false;
         }
-        int safeAmplifier = Mth.clamp(amplifier, MIN_DRUNK_AMPLIFIER, MAX_DRUNK_AMPLIFIER);
+        int safeAmplifier = Math.clamp(amplifier, MIN_DRUNK_AMPLIFIER, MAX_DRUNK_AMPLIFIER);
         int time = currentEffect.getDuration();
         //Always give harmful status effects
         giveHarmfulStatusEffects(entity, safeAmplifier, time);

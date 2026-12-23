@@ -8,16 +8,15 @@ body:
     attributes:
       value: |
         Thanks for helping us improve DrinkBeer Refill!
-        Before submitting, please confirm that you are using the latest 26.3 build and check for an existing issue.
+        Before submitting, please check for an existing issue and make sure you're using the latest build for your Minecraft version.
 
   - type: dropdown
-    id: build
+    id: mod-loader
     attributes:
-      label: Build
-      description: Choose the build that matches the mod you downloaded.
+      label: Mod loader
       options:
-        - Fabric · Minecraft 26.3
-        - NeoForge · Minecraft 26.3
+        - Fabric
+        - NeoForge
     validations:
       required: true
 
@@ -26,7 +25,6 @@ body:
     attributes:
       label: Mod version (optional)
       description: Copy the DrinkBeer Refill version from the Mods screen or the jar filename if available.
-      placeholder: "Example: 1.4.0"
 
   - type: textarea
     id: details

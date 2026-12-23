@@ -1,9 +1,7 @@
 package lekavar.lma.drinkbeer.items;
 
 import lekavar.lma.drinkbeer.registries.ItemRegistry;
-import lekavar.lma.drinkbeer.registries.SoundEventRegistry;
 import lekavar.lma.drinkbeer.utils.ItemStackHelper;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -13,7 +11,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.block.Block;
 import org.joml.Vector3d;
 
@@ -21,7 +18,7 @@ import static java.lang.Math.pow;
 import static net.minecraft.util.Mth.sqrt;
 
 
-public class BeerBlockItem extends BlockItem implements Consumable.OverrideConsumeSound {
+public class BeerBlockItem extends BlockItem {
     protected final static float MAX_PLACE_DISTANCE = (float) 2;
 
     public BeerBlockItem(Block block, Properties properties) {
@@ -34,15 +31,6 @@ public class BeerBlockItem extends BlockItem implements Consumable.OverrideConsu
             throw new IllegalStateException("Block must be registered before its item is constructed");
         }
         return new Properties().setId(ResourceKey.create(Registries.ITEM, blockId)).useBlockDescriptionPrefix();
-    }
-
-    public SoundEvent getEatingSound() {
-        return SoundEventRegistry.DRINKING_BEER.get();
-    }
-
-    @Override
-    public SoundEvent getConsumeSound(ItemStack stack) {
-        return getEatingSound();
     }
 
     public float getDistance(Vector3d p1, Vector3d p2) {

@@ -1,6 +1,5 @@
-## Drink Beer Refill 1.4.3 (Minecraft 26.3)
+## Drink Beer Refill 1.4.3 (Minecraft 26.4.1)
 
-### Fixed
+### Added
 
-- Mugs no longer remain visible on the bartending table after you pick them up or a hopper collects them.
-- The bartending table now shows the mixed beer as soon as you add a spice.
+- Added Minecraft 26.4.1 support for Fabric and NeoForge, including JEI integration.

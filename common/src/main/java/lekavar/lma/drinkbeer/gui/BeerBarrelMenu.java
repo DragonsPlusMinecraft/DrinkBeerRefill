@@ -21,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 public class BeerBarrelMenu extends AbstractContainerMenu {
     private static final int STATUS_CODE = 1;
     private static final int BREWING_REMAINING_TIME = 0;
+    private static final int CUP_SLOT = 4;
     private final Container brewingSpace;
     private final ContainerData syncData;
 
@@ -35,14 +36,14 @@ public class BeerBarrelMenu extends AbstractContainerMenu {
 
         // Layout Slot
         // Player Inventory
-        layoutPlayerInventorySlots(8, 84, playerInventory);
+        addStandardInventorySlots(playerInventory, 8, 84);
         // Input Ingredients
         addSlot(new InputSlot(brewingSpace, 0, 28, 26, this));
         addSlot(new InputSlot(brewingSpace, 1, 46, 26, this));
         addSlot(new InputSlot(brewingSpace, 2, 28, 44, this));
         addSlot(new InputSlot(brewingSpace, 3, 46, 44, this));
         // Empty Cup
-        addSlot(new InputSlot(brewingSpace, 4, 73, 50, this));
+        addSlot(new InputSlot(brewingSpace, CUP_SLOT, 73, 50, this));
         // Output
         addSlot(new OutputSlot(brewingSpace, 5, 128, 34, syncData, pos));
 
@@ -56,32 +57,6 @@ public class BeerBarrelMenu extends AbstractContainerMenu {
 
     public BeerBarrelMenu(int id, Inventory playerInventory, BlockPos pos) {
         this(id, new SimpleContainer(6), new SimpleContainerData(2), playerInventory, pos);
-    }
-
-    private int addSlotRange(Inventory inventory, int index, int x, int y, int amount, int dx) {
-        for (int i = 0; i < amount; i++) {
-            addSlot(new Slot(inventory, index, x, y));
-            x += dx;
-            index++;
-        }
-        return index;
-    }
-
-    private int addSlotBox(Inventory inventory, int index, int x, int y, int horAmount, int dx, int verAmount, int dy) {
-        for (int j = 0; j < verAmount; j++) {
-            index = addSlotRange(inventory, index, x, y, horAmount, dx);
-            y += dy;
-        }
-        return index;
-    }
-
-    private void layoutPlayerInventorySlots(int leftCol, int topRow, Inventory playerInventory) {
-        // Player inventory
-        addSlotBox(playerInventory, 9, leftCol, topRow, 9, 18, 3, 18);
-
-        // Hotbar
-        topRow += 58;
-        addSlotRange(playerInventory, 0, leftCol, topRow, 9, 18);
     }
 
     @Override
@@ -165,7 +140,7 @@ public class BeerBarrelMenu extends AbstractContainerMenu {
         private final BlockPos blockPos;
 
         public OutputSlot(Container container, int p_i1824_2_, int p_i1824_3_, int p_i1824_4_, ContainerData syncData, BlockPos blockPos) {
-            super(container, p_i1824_2_, p_i1824_3_, p_i1824_4_);
+            super(container, p_i1824_2_, p_i1824_3_, p_i1824_4_, Section.RESULT);
             this.syncData = syncData;
             this.blockPos = blockPos;
         }
@@ -200,7 +175,7 @@ public class BeerBarrelMenu extends AbstractContainerMenu {
         private final BeerBarrelMenu menu;
 
         public InputSlot(Container container, int slot, int x, int y, BeerBarrelMenu menu) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, slot == CUP_SLOT ? Section.SECOND_INPUT : Section.INPUT);
             this.menu = menu;
         }
 

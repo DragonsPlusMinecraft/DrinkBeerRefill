@@ -6,7 +6,7 @@ import lekavar.lma.drinkbeer.platform.RegistryProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -111,21 +111,21 @@ public class BlockRegistry {
     }
 
     private static BlockBehaviour.Properties gift(ResourceKey<Block> key) {
-        return base(key).mapColor(MapColor.WOOD).strength(3.0F).sound(SoundType.WOOD).noOcclusion();
+        return base(key).mapColor(MapColor.WOOD).strength(3.0F).sound(BlockSoundSets.WOOD).noOcclusion();
     }
 
     private static BlockBehaviour.Properties coloredLights(ResourceKey<Block> key) {
-        return base(key).mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD)
+        return base(key).mapColor(MapColor.WOOD).strength(1.0F).sound(BlockSoundSets.WOOD)
                 .lightLevel(state -> 15).noCollision().noOcclusion().pushReaction(PushReaction.POPPED);
     }
 
     private static BlockBehaviour.Properties star(ResourceKey<Block> key) {
-        return base(key).mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL)
+        return base(key).mapColor(MapColor.METAL).strength(3.0F).sound(BlockSoundSets.METAL)
                 .lightLevel(state -> 15).noOcclusion();
     }
 
     private static BlockBehaviour.Properties horseModel(ResourceKey<Block> key) {
-        return base(key).mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD)
+        return base(key).mapColor(MapColor.WOOD).strength(1.0F).sound(BlockSoundSets.WOOD)
                 .noOcclusion().pushReaction(PushReaction.POPPED);
     }
 

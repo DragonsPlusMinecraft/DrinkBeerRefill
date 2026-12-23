@@ -11,9 +11,11 @@ import lekavar.lma.drinkbeer.registries.BlockEntityRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -64,7 +66,7 @@ public final class NeoForgePlatform implements PlatformHooks {
         if (existing != null) {
             return (DeferredRegister<T>) existing;
         }
-        DeferredRegister<T> created = DeferredRegister.create(registry, DrinkBeer.MOD_ID);
+        DeferredRegister<T> created = DeferredRegister.create(registry.key(), DrinkBeer.MOD_ID);
         created.register(modEventBus);
         registrars.put(registry, created);
         return created;
@@ -132,7 +134,12 @@ public final class NeoForgePlatform implements PlatformHooks {
     @Override
     public void openMenu(Player player, MenuProvider provider, BlockPos pos) {
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(provider, data -> data.writeBlockPos(pos));
+            serverPlayer.openMenu(new SimpleMenuProvider(provider, provider.getDisplayName()) {
+                @Override
+                public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                    buffer.writeBlockPos(pos);
+                }
+            });
         }
     }
 

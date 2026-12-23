@@ -3,6 +3,7 @@ package lekavar.lma.drinkbeer.items;
 import lekavar.lma.drinkbeer.managers.MixedBeerManager;
 import lekavar.lma.drinkbeer.managers.SpiceAndFlavorManager;
 import lekavar.lma.drinkbeer.registries.DataComponentTypeRegistry;
+import lekavar.lma.drinkbeer.utils.beer.BeerDefinition;
 import lekavar.lma.drinkbeer.utils.beer.Beers;
 import lekavar.lma.drinkbeer.utils.dataComponent.SpiceData;
 import lekavar.lma.drinkbeer.utils.mixedbeer.Flavors;
@@ -15,7 +16,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -30,7 +30,7 @@ import java.util.function.Consumer;
 public class MixedBeerBlockItem extends BeerBlockItem {
     public MixedBeerBlockItem(Block block) {
         super(block, propertiesFor(block).stacksTo(1)
-                .food(new FoodProperties.Builder().alwaysEdible().build(), Consumables.DEFAULT_DRINK)
+                .food(new FoodProperties.Builder().alwaysEdible().build(), BeerDefinition.defaultBeer().build())
                 .component(DataComponentTypeRegistry.BEER_ID_COMPONENT.get(), 1)
                 .component(DataComponentTypeRegistry.SPICE_COMPONENT.get(), new SpiceData(Spices.EMPTY_SPICE_ID,Spices.EMPTY_SPICE_ID,Spices.EMPTY_SPICE_ID)));
     }

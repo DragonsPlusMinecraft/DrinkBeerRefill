@@ -101,7 +101,7 @@ public class TradeBoxMenu extends AbstractContainerMenu {
                 }));
 
         // Player Inventory
-        layoutPlayerInventorySlots(8, 84, playerInventory);
+        addStandardInventorySlots(playerInventory, 8, 84);
 
         //Generate trade mission if tradebox is in trading process but has illegal trade mission
         if (serverBacked && isTrading() && !hasLegalTradeMission()) {
@@ -110,32 +110,6 @@ public class TradeBoxMenu extends AbstractContainerMenu {
 
         //Tracking Data
         addDataSlots(syncData);
-    }
-
-    private int addSlotRange(Inventory inventory, int index, int x, int y, int amount, int dx) {
-        for (int i = 0; i < amount; i++) {
-            addSlot(new Slot(inventory, index, x, y));
-            x += dx;
-            index++;
-        }
-        return index;
-    }
-
-    private int addSlotBox(Inventory inventory, int index, int x, int y, int horAmount, int dx, int verAmount, int dy) {
-        for (int j = 0; j < verAmount; j++) {
-            index = addSlotRange(inventory, index, x, y, horAmount, dx);
-            y += dy;
-        }
-        return index;
-    }
-
-    private void layoutPlayerInventorySlots(int leftCol, int topRow, Inventory playerInventory) {
-        // Player inventory
-        addSlotBox(playerInventory, 9, leftCol, topRow, 9, 18, 3, 18);
-
-        // Hotbar
-        topRow += 58;
-        addSlotRange(playerInventory, 0, leftCol, topRow, 9, 18);
     }
 
     @Override
@@ -378,7 +352,7 @@ public class TradeBoxMenu extends AbstractContainerMenu {
 
     static class InputSlot extends Slot {
         public InputSlot(Container p_i1824_1_, int p_i1824_2_, int p_i1824_3_, int p_i1824_4_) {
-            super(p_i1824_1_, p_i1824_2_, p_i1824_3_, p_i1824_4_);
+            super(p_i1824_1_, p_i1824_2_, p_i1824_3_, p_i1824_4_, Section.INPUT);
         }
 
         // Placing item on output slot is prohibited.
@@ -393,7 +367,7 @@ public class TradeBoxMenu extends AbstractContainerMenu {
         private final TradeBoxMenu tradeBoxMenu;
 
         public OutputSlot(Container p_i1824_1_, int p_i1824_2_, int p_i1824_3_, int p_i1824_4_, ContainerData syncData, TradeBoxMenu tradeBoxMenu) {
-            super(p_i1824_1_, p_i1824_2_, p_i1824_3_, p_i1824_4_);
+            super(p_i1824_1_, p_i1824_2_, p_i1824_3_, p_i1824_4_, Section.RESULT);
             this.syncData = syncData;
             this.tradeBoxMenu = tradeBoxMenu;
         }
